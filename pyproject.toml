@@ -14,8 +14,8 @@ dependencies = ["numpy>=2.0", "scipy>=1.11"]
 [project.optional-dependencies]
 data = ["pandas>=2.2", "h5py>=3.10", "openpyxl>=3.1", "pyBigWig>=0.3", "pyedflib>=0.1.36", "pyfaidx>=0.8",
         "rdkit>=2024.3", "scikit-image>=0.22", "scikit-learn>=1.4", "tifffile>=2024.1", "wfdb>=4.1",
-        "attrs", "pyyaml", "tqdm"]
-test = ["pytest>=8"]
+        "attrs", "imagecodecs", "pyyaml", "tqdm"]
+test = ["pytest>=8", "pandas>=2.2"]
 
 [project.urls]
 Paper = "https://arxiv.org/abs/2612.10537"

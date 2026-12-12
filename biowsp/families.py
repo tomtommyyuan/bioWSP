@@ -83,7 +83,8 @@ class Task:
 
     @cached_property
     def meta(self) -> dict:
-        return json.loads((self.dir / "meta.json").read_text())
+        path = self.dir / "meta.json"
+        return json.loads(path.read_text()) if path.exists() else {}
 
     def npz(self, split: str):
         return np.load(self.dir / f"{split}.npz", allow_pickle=False)

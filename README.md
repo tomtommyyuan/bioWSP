@@ -28,7 +28,8 @@ This repository contains
 - **the harness**: one workspace, sandbox, evaluator and scorer behind three agent backends -- Claude Code, Codex
   CLI, and a native Gemini API tool loop;
 - **74 tasks in 24 biomedical domains**, from regulatory DNA and single-cell typing to ECG, EEG and clinical
-  records: task cards, model families, metrics, and data preparation from the public sources with checksums;
+  records: task cards, model families, metrics, and the paper's splits (on Hugging Face, or rebuilt from the
+  public sources and checked against published checksums);
 - **the 888 programs** written by Claude Opus 5.5 and GPT-6 Astra for the paper (74 tasks x 2 agents x N in
   {0, 10} x 3 runs), with their scores and a command that reproduces them.
 
@@ -36,7 +37,7 @@ This repository contains
 
 ```bash
 git clone https://github.com/<org>/biowsp && cd biowsp
-pip install -e ".[data]"      # Python >= 3.11; core needs numpy and scipy, [data] adds the preparation stack
+pip install -e .              # Python >= 3.11, numpy and scipy; ".[data]" adds what `biowsp prepare` needs
 ```
 
 ## Quick start
@@ -44,7 +45,7 @@ pip install -e ".[data]"      # Python >= 3.11; core needs numpy and scipy, [dat
 ```bash
 biowsp tasks                                   # list the 74 tasks
 biowsp card NUC-01 --budget 10                 # the card the agent receives
-biowsp prepare NUC-01                          # download the source, build the splits, check them
+biowsp download NUC-01                         # the paper's splits, from Hugging Face (see Data)
 ANTHROPIC_API_KEY=... biowsp run NUC-01 --agent claude --budget 10
 ```
 
@@ -128,9 +129,16 @@ metrics; the cards are in [`biowsp/tasks/cards/`](biowsp/tasks/cards).
 Task IDs are those of the paper.
 </details>
 
-**Data.** Raw data are not redistributed. `biowsp prepare` downloads each task's public sources, checks the files
-against their recorded checksums, and rebuilds the splits of the paper; `biowsp verify` compares them with
-[`checksums.json`](biowsp/data/checksums.json). Please follow each source's terms of use. Notes:
+**Data.** The splits of the paper are on Hugging Face, at
+[tomyuanyucheng/bioWSP](https://huggingface.co/datasets/tomyuanyucheng/bioWSP). The dataset is gated: accept its
+terms there, then set `HF_TOKEN` (or run `hf auth login`). `biowsp download TASK ... | --all` fetches the splits
+and checks them against [`checksums.json`](biowsp/data/checksums.json). Each task keeps the licence of its sources,
+listed on the dataset page. Four tasks whose source terms do not allow sharing derived data (EX-04, MET-03, MET-10,
+PRO-01) are not hosted.
+
+`biowsp prepare TASK` rebuilds a task from its public sources instead (raw data are not redistributed): it
+downloads them, checks the files against their recorded checksums and builds the splits; `biowsp verify` compares
+the result with the published checksums. Notes:
 
 - Most tasks need only `pip install -e ".[data]"`. CYT-01..03, SPA-01 and MIC-01/03 also need R with Bioconductor
   (HDCytoData, spatialLIBD, curatedMetagenomicData); 3DG-03 needs R with Chicago (and a large-memory machine);
@@ -151,9 +159,11 @@ results/tasks.csv                                  per task: baseline, trained r
 results/programs/<TASK>/<agent>_n<N>_r<k>/         weights.py and FINAL.md of each run
 ```
 
-`biowsp reproduce [TASK ...]` rebuilds every released program and rescores it on the prepared data; it prints the
-per-task means and checks each run against `runs.csv`. Re-running an agent produces a different program; the
-released programs are the artifacts behind the reported scores.
+`biowsp download --all && biowsp reproduce` rebuilds every released program and rescores it on the task data; it
+prints the per-task means and checks each run against `runs.csv` (`biowsp reproduce TASK ...` for some tasks; the
+four tasks that are not on Hugging Face need `biowsp prepare` first).
+Re-running an agent produces a different program; the released programs are the artifacts behind the reported
+scores.
 
 The paper's scores were computed on x86-64 Linux. Most models' forward passes are plain numpy matrix products, whose
 last bits depend on the BLAS library and the CPU; where a model's outputs contain exact ties, that rounding decides

@@ -1,7 +1,8 @@
 """MET-07, MET-09, MET-10: disease status from deposited metabolite profiles.
 
-- MET-07 cancer-associated muscle wasting from a serum NMR profile (the MetaboAnalyst "human cachexia" example
-  table: 77 patients, 63 metabolite concentrations); split by a hash of the patient.
+- MET-07 cancer-associated muscle wasting from a urine NMR profile (the MetaboAnalyst "human cachexia" example
+  table: 77 patients, 63 metabolite concentrations; Eisner et al. 2011); split by a hash of the patient. The task
+  card, as the paper's agents read it, calls the profile "serum".
 - MET-09 early gastric cancer against benign gastric disease from a 12-metabolite targeted serum panel (Nature
   Communications 2026 source data and the authors' GitHub tables); the modelling cohort is split 80/20 into train
   and dev by a hash of the participant, and the external validation cohort is the test split.

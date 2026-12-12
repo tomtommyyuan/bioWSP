@@ -2,8 +2,9 @@
 
   biowsp tasks [--domain NUC]                    list the tasks
   biowsp card TASK [--budget N]                  print a task card as an agent receives it
-  biowsp prepare TASK ... | --all                download sources and build the splits
-  biowsp verify TASK ... | --all                 check prepared splits against the published checksums
+  biowsp download TASK ... | --all               fetch the paper's splits from Hugging Face
+  biowsp prepare TASK ... | --all                or build them from the public sources
+  biowsp verify TASK ... | --all                 check the splits against the published checksums
   biowsp run TASK --agent claude|codex|gemini --budget N [--model M] [--tag r1]
                                                  one construction run: workspace, agent session, test score
   biowsp new TASK --budget N [--tag r1]          only make the workspace (bring your own agent)
@@ -31,7 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("card", help="print a task card")
     p.add_argument("task")
     p.add_argument("--budget", type=int, default=10)
-    for name in ("prepare", "verify"):
+    for name in ("download", "prepare", "verify"):
         p = sub.add_parser(name, help=f"{name} task data")
         p.add_argument("tasks", nargs="*")
         p.add_argument("--all", action="store_true")
@@ -66,13 +67,16 @@ def main(argv: list[str] | None = None) -> int:
 
         print(get(a.task).card(a.budget), end="")
         return 0
-    if a.cmd in ("prepare", "verify"):
+    if a.cmd in ("download", "prepare", "verify"):
         from biowsp import data
 
         bad = 0
         for t in _tasks(a.tasks, a.all):
-            if a.cmd == "prepare":
-                data.prepare(t)
+            if a.cmd == "download" and a.all and t.id in data.NOT_HOSTED:
+                print(f"{t.id}: not on Hugging Face ({data.NOT_HOSTED[t.id]}): biowsp prepare {t.id}")
+                continue
+            if a.cmd != "verify":
+                getattr(data, a.cmd)(t)
             problems = data.verify(t)
             print(f"{t.id}: {'ok' if not problems else 'MISMATCH ' + '; '.join(problems)}")
             bad += bool(problems)
@@ -83,7 +87,12 @@ def main(argv: list[str] | None = None) -> int:
         from biowsp.harness.score import score_run, summary
         from biowsp.tasks import get
 
+        from biowsp.data import NOT_HOSTED
+
         task = get(a.task)
+        if not (task.dir / "test.npz").exists():
+            how = "prepare" if task.id in NOT_HOSTED else "download"
+            raise SystemExit(f"{task.id} has no data in {task.dir}: biowsp {how} {task.id}")
         rid = workspace.create(task, a.budget, a.agent if a.cmd == "run" else None, a.tag)
         print(f"workspace {config.RUNS / rid}")
         if a.cmd == "new":

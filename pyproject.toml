@@ -19,6 +19,7 @@ test = ["pytest>=8"]
 
 [project.urls]
 Paper = "https://arxiv.org/abs/2612.10537"
+Dataset = "https://huggingface.co/datasets/tomyuanyucheng/bioWSP"
 
 [project.scripts]
 biowsp = "biowsp.cli:main"

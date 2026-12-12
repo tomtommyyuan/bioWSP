@@ -15,6 +15,7 @@ TOL = 1e-9
 
 
 def main(names: list[str]) -> int:
+    from biowsp.data import NOT_HOSTED
     from biowsp.harness.score import score_file
     from biowsp.tasks import TASKS, get
 
@@ -25,7 +26,7 @@ def main(names: list[str]) -> int:
     bad = 0
     for task in tasks:
         if not (task.dir / "test.npz").exists():
-            print(f"{task.id}: no prepared data (biowsp prepare {task.id})")
+            print(f"{task.id}: no data (biowsp {'prepare' if task.id in NOT_HOSTED else 'download'} {task.id})")
             bad += 1
             continue
         cells, worst = defaultdict(list), 0.0

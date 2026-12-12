@@ -1,11 +1,27 @@
-# BioWSP
+# BioWSP: LLM Agents are Strong Weight-space Programmers for Diverse Biomedical ML Tasks
+
+[![arXiv](https://img.shields.io/badge/arXiv-2612.10537-b31b1b.svg)](https://arxiv.org/abs/2612.10537)
+
+Yucheng Yuan<sup>1</sup>, Shuying Cao<sup>5</sup>, Fang Wu<sup>1</sup>, Shuaike Shen<sup>2</sup>,
+Jiayuan Zhang<sup>3</sup>, Junhao Zhang<sup>3</sup>, Ruoan Cao<sup>3</sup>, Yuanbo Pang<sup>7</sup>,
+Xiaomin Li<sup>4,6</sup>, Yuchen Wang<sup>1</sup>, Hangrui Bi<sup>3</sup>, Sai Praneeth Karimireddy<sup>5</sup>,
+Lei Xing<sup>1</sup>
+
+<sup>1</sup>Stanford University, <sup>2</sup>Carnegie Mellon University, <sup>3</sup>University of Toronto,
+<sup>4</sup>Harvard University, <sup>5</sup>University of Southern California, <sup>6</sup>MatrAIx,
+<sup>7</sup>University of California, Berkeley
 
 **Can a language model write a working biomedical predictor, weight by weight, from what it knows?**
 
-BioWSP is an agent harness and evaluation suite for *weight-space programming*. An agent receives a task card (the
-inputs, the labels, the metric and a prescribed model family), never sees a training example, and writes a program
-that sets every parameter of the model. It may request at most *N* aggregate scores on development data; the final
-program is scored once on hidden test data. The resulting model runs without the LLM.
+BioWSP is an agent harness and evaluation suite for *weight-space programming* (WSP). An agent receives a task card
+(the inputs, the labels, the metric and a prescribed model family), never sees a training example, and writes a
+program that sets every parameter of the model. It may request at most *N* aggregate scores on development data; the
+final program is evaluated on hidden test data. The resulting model runs without the LLM.
+
+Across 74 tasks in 24 biomedical domains, models written by LLM agents without training examples or feedback
+outperform expert rules in most comparisons and match models trained on dozens to hundreds of labels per class. They
+generalize to external datasets without target feedback, and their weights show sparse, interpretable marker and
+motif computations.
 
 This repository contains
 
@@ -164,11 +180,16 @@ tests/
 
 ```bibtex
 @article{yuan2026biowsp,
-  title   = {BioWSP: LLM Agents are Strong Weight-space Programmers for Diverse Biomedical ML Tasks},
-  author  = {Yuan, Yucheng and Cao, Shuying and Wu, Fang and Shen, Shuaike and Zhang, Jiayuan and Zhang, Junhao and
-             Cao, Ruoan and Pang, Yuanbo and Li, Xiaomin and Wang, Yuchen and Bi, Hangrui and
-             Karimireddy, Sai Praneeth and Xing, Lei},
-  year    = {2026}
+  title         = {BioWSP: LLM Agents are Strong Weight-space Programmers for Diverse Biomedical ML Tasks},
+  author        = {Yuan, Yucheng and Cao, Shuying and Wu, Fang and Shen, Shuaike and Zhang, Jiayuan and
+                   Zhang, Junhao and Cao, Ruoan and Pang, Yuanbo and Li, Xiaomin and Wang, Yuchen and Bi, Hangrui and
+                   Karimireddy, Sai Praneeth and Xing, Lei},
+  journal       = {arXiv preprint arXiv:2612.10537},
+  year          = {2026},
+  eprint        = {2612.10537},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.10537}
 }
 ```
 

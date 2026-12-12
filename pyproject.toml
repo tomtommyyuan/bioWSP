@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "biowsp"
 version = "1.0.0"
-description = "BioWSP: an agent harness and 74 biomedical tasks for agentic weight-space programming"
+description = "BioWSP: LLM agents are strong weight-space programmers for diverse biomedical ML tasks"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
@@ -16,6 +16,9 @@ data = ["pandas>=2.2", "h5py>=3.10", "openpyxl>=3.1", "pyBigWig>=0.3", "pyedflib
         "rdkit>=2024.3", "scikit-image>=0.22", "scikit-learn>=1.4", "tifffile>=2024.1", "wfdb>=4.1",
         "attrs", "pyyaml", "tqdm"]
 test = ["pytest>=8"]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2612.10537"
 
 [project.scripts]
 biowsp = "biowsp.cli:main"

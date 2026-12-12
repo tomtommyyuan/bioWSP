@@ -43,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--model")
     p.add_argument("--tag", default="r1")
     p.add_argument("--effort", default="high")
-    p.add_argument("--max-usd", type=float, default=8.0)
+    p.add_argument("--max-usd", type=float, help="Claude Code session budget in USD (default: 8)")
     p.add_argument("--timeout", type=int, default=5400, help="seconds per session")
     p = sub.add_parser("new", help="make a workspace only")
     p.add_argument("task")
@@ -68,6 +68,8 @@ def main(argv: list[str] | None = None) -> int:
         print(get(a.task).card(a.budget), end="")
         return 0
     if a.cmd in ("download", "prepare", "verify"):
+        if bool(a.tasks) == a.all:
+            ap.error(f"{a.cmd} requires either task IDs or --all")
         from biowsp import data
 
         bad = 0
@@ -83,12 +85,13 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if bad else 0
     if a.cmd in ("run", "new"):
         from biowsp import config
+        from biowsp.data import NOT_HOSTED
         from biowsp.harness import agents, workspace
         from biowsp.harness.score import score_run, summary
         from biowsp.tasks import get
 
-        from biowsp.data import NOT_HOSTED
-
+        if a.cmd == "run" and a.max_usd is not None and a.agent != "claude":
+            ap.error("--max-usd is supported only by --agent claude")
         task = get(a.task)
         if not (task.dir / "test.npz").exists():
             how = "prepare" if task.id in NOT_HOSTED else "download"
@@ -97,16 +100,23 @@ def main(argv: list[str] | None = None) -> int:
         print(f"workspace {config.RUNS / rid}")
         if a.cmd == "new":
             return 0
-        s = agents.run(rid, a.agent, a.model, effort=a.effort, max_usd=a.max_usd, timeout=a.timeout)
+        limits = {} if a.max_usd is None else {"max_usd": a.max_usd}
+        s = agents.run(rid, a.agent, a.model, effort=a.effort, timeout=a.timeout, **limits)
         print(json.dumps({k: s.get(k) for k in ("agent", "model", "outcome", "cost_usd", "seconds")}))
-        print(summary(score_run(rid)))
-        return 0
+        if s["outcome"] != "completed":
+            return 1
+        result = score_run(rid)
+        print(summary(result))
+        return int("error" in result["final"])
     if a.cmd == "score":
         from biowsp.harness.score import score_run, summary
 
+        failed = False
         for rid in a.run_ids:
-            print(summary(score_run(rid)))
-        return 0
+            result = score_run(rid)
+            print(summary(result))
+            failed |= "error" in result["final"]
+        return int(failed)
     if a.cmd == "reproduce":
         from biowsp import reproduce
 

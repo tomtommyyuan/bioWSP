@@ -1,0 +1,75 @@
+task,slug,domain,title,metric,baseline,reference,best_expert_rule,rule_score,claude_n0,claude_n10,codex_n0,codex_n10
+NUC-01,splice_donor,NUC,Splice donor detection,auroc,0.500,0.982,Donor consensus MAG|GTRAGT,0.874,0.9511,0.9943,0.9780,0.9953
+NUC-02,splice_acceptor,NUC,Splice acceptor detection,auroc,0.500,0.969,Pyrimidine tract + YAG|G,0.842,0.9078,0.9871,0.9681,0.9910
+NUC-03,promoter,NUC,Promoter detection (all),auroc,0.500,0.927,CpG count,0.870,0.9018,0.9118,0.9024,0.9126
+NUC-04,promoter_tata,NUC,TATA promoter detection,auroc,0.500,0.974,TATA-box consensus,0.664,0.9321,0.9428,0.8911,0.9751
+NUC-05,promoter_no_tata,NUC,TATA-less promoter detection,auroc,0.500,0.932,CpG count,0.879,0.9134,0.9299,0.9212,0.9325
+NUC-06,enhancers,NUC,Enhancer classification,auroc,0.500,0.784,CpG count,0.630,0.7288,0.7419,0.7141,0.7266
+NUC-07,h3k4me3,NUC,H3K4me3 peak prediction,auroc,0.500,0.771,CpG count,0.837,0.8310,0.8376,0.8401,0.8411
+NUC-08,h3k36me3,NUC,H3K36me3 peak prediction,auroc,0.500,0.757,GC count,0.726,0.7230,0.7277,0.7271,0.7279
+NUC-14,tf_motif_occupancy,NUC,CTCF motif-site occupancy (PC-3),auprc,0.137,0.911,DNase signal,0.776,0.8116,0.8327,0.8425,0.8764
+3DG-01,ctcf_loop_pairing,3DG,CTCF chromatin-loop pairing,auprc,0.002,0.075,Convergent CTCF motifs,0.023,0.0627,0.0704,0.0696,0.0717
+3DG-02,tad_boundary,3DG,Strong chromatin insulation boundaries,auprc,0.002,0.290,CTCF + cohesin occupancy,0.035,0.0692,0.2091,0.0658,0.1921
+3DG-03,enhancer_promoter_contact,3DG,Enhancer-promoter contact,auprc,0.046,0.236,Distance decay,0.111,0.1466,0.1758,0.1504,0.1872
+EPI-01,blood_chronological_age,EPI,Blood methylation age,mae,18.35,4.165,,,6.4639,3.9541,4.9307,5.0420
+EPI-02,blood_current_smoking,EPI,Smoking from blood methylation,auroc,0.500,0.963,AHRR cg05575921,0.964,0.9702,0.9679,0.9760,0.9753
+EPI-03,methylation_tissue_origin,EPI,Methylation cell-lineage typing,macro_f1,0.076,0.826,,,0.5587,0.5934,0.4729,0.5221
+GEN-01,gene_haploinsufficiency,GEN,Gene haploinsufficiency,auroc,0.500,0.854,Expression breadth,0.864,0.8750,0.8774,0.8833,0.8702
+GEN-02,meiotic_recombination_rate,GEN,Detected meiotic crossover-event density,spearman,0.000,0.713,,,0.7766,0.7959,0.7538,0.7329
+GEN-04,cross_ancestry_gwas_replication,GEN,Cross-ancestry GWAS replication,auprc,0.003,0.393,Expected power,0.399,0.3447,0.3882,0.3924,0.3704
+GEN-05,gwas_tag_snp_transferability,GEN,Cross-ancestry tag-SNP transfer,auprc,0.320,0.930,Source-population LD,0.625,0.9085,0.9065,0.8933,0.9231
+VAR-01,mfass,VAR,Splice disruption (MFASS),auprc,0.039,0.165,,,0.3052,0.3138,0.3123,0.3009
+RNA-03,rbp_eclip,RNA,RBFOX2 binding (eCLIP),auprc,0.200,0.538,,,0.4848,0.5328,0.4725,0.5166
+PRO-01,signalp_sp1,PRO,Sec/SPI signal-peptide detection,auroc,0.500,0.953,,,0.9879,0.9940,0.9769,0.9861
+PRO-02,disorder_experimental,PRO,Intrinsic disorder (CAID2),auprc,0.301,0.859,,,0.8169,0.8575,0.8517,0.8683
+PRO-05,human_compartment,PRO,Protein subcellular localization,macro_auprc,0.204,0.278,,,0.3233,0.3348,0.3168,0.3307
+PRO-06,secondary_structure_q3,PRO,Three-state secondary structure (CB513),accuracy,0.456,0.644,,,0.6077,0.6224,0.5982,0.6119
+PPI-02,ppi_mutation_ddg,PPI,Protein binding ΔΔG (SKEMPI 2.0),mae,0.742,0.646,,,0.6702,0.6929,0.7649,0.7310
+PRT-01,peptide_rt,PRT,Calibrated peptide retention time,mae,9.761,2.114,Kyte-Doolittle hydropathy,9.848,4.3194,2.8668,3.7624,2.9033
+PRT-02,peptide_ccs,PRT,Peptide collision cross section,mae,86.64,11.12,,,26.4574,17.3912,18.3303,14.8812
+PRT-03,peptide_fragment_intensity,PRT,Peptide fragment-ion intensity,mean_spectrum_cosine,0.390,0.878,,,0.6425,0.6308,0.6494,0.6660
+MOL-04,aqsoldb_logs,MOL,Aqueous solubility (AqSolDB),rmse,2.175,0.933,ESOL equation,1.214,1.2677,1.1627,1.4678,1.1163
+GLY-01,serum_nglycome_hcc,GLY,Hepatocellular carcinoma (N-glycans),auroc,0.500,0.771,,,0.5968,0.5601,0.7836,0.7453
+MET-03,exercise_state,MET,Exercise state (blood metabolites),auroc,0.500,0.996,Lactate,0.886,0.8868,0.9454,0.9631,0.9740
+MET-07,cancer_muscle_wasting,MET,Cancer-associated muscle wasting,auroc,0.500,0.750,,,0.7321,0.7381,0.2976,0.7679
+MET-08,lung_nodule_malignancy,MET,Lung nodule malignancy,auroc,0.500,0.960,Lactate,0.786,0.5066,0.9551,0.8451,0.9238
+MET-09,early_gastric_cancer,MET,Early gastric cancer,auroc,0.500,0.933,,,0.3771,0.8462,0.5300,0.8709
+MET-10,stool_crc_status,MET,Colorectal cancer (fecal lipids),auroc,0.500,0.704,,,0.5593,0.5593,0.5470,0.5495
+DEV-01,early_embryonic_lethality,DEV,Early mouse knockout lethality,auroc,0.500,0.902,Cell essentiality,0.874,0.8992,0.8939,0.9024,0.8816
+CEL-01,pbmc_cite,CEL,PBMC typing (10x CITE-seq 10k),macro_f1,0.061,0.862,Canonical marker scores,0.720,0.8447,0.8925,0.8691,0.8801
+CEL-02,pbmc_cite5k,CEL,PBMC typing (10x CITE-seq 5k),macro_f1,0.067,0.729,Canonical marker scores,0.685,0.7828,0.8465,0.7901,0.8306
+CEL-03,pbmc_hao,CEL,"PBMC typing (Hao, 7 populations)",macro_f1,0.072,0.923,Canonical marker scores,0.620,0.8324,0.8812,0.8036,0.8641
+CEL-04,pbmc8,CEL,"PBMC typing (Zheng, 8 populations)",macro_f1,0.028,0.964,Canonical marker scores,0.668,0.8125,0.8236,0.7942,0.8189
+CEL-05,pbmc_hao_fine,CEL,"PBMC typing (Hao, 16 populations)",macro_f1,0.029,0.882,Canonical marker scores,0.561,0.8296,0.8492,0.7692,0.8450
+CEL-06,pancreas_baron,CEL,Pancreatic cell typing (Baron),macro_f1,0.057,0.979,Canonical marker scores,0.899,0.9580,0.9650,0.9559,0.9691
+CYT-01,levine32,CYT,Bone-marrow typing (32 markers),macro_f1,0.029,0.990,Canonical marker gates,0.570,0.5717,0.9284,0.7244,0.9764
+CYT-02,levine13,CYT,Bone-marrow typing (13 markers),macro_f1,0.013,0.927,Canonical marker gates,0.321,0.4685,0.6829,0.4120,0.8134
+CYT-03,bcrxl,CYT,BCR/FcR stimulation detection,auroc,0.500,0.822,Mean BCR phospho-signal,0.493,0.5785,0.7326,0.5235,0.6541
+SPA-01,dlpfc_layer,SPA,DLPFC cortical layer assignment,macro_f1,0.057,0.547,Layer marker panel,0.154,0.4783,0.5366,0.4493,0.4723
+SPA-04,breast_histology_compartment,SPA,Breast tissue-compartment typing,macro_f1,0.316,0.333,,,0.4469,0.4904,0.4497,0.4189
+PAT-01,wdbc_diagnosis,PAT,Breast-lesion malignancy (WDBC),auroc,0.500,0.991,Size and concavity,0.978,0.9915,0.9923,0.9940,0.9968
+PAT-03,monusac_nucleus_type,PAT,Nucleus typing (MoNuSAC),macro_f1,0.167,0.851,Nuclear area,0.452,0.4259,0.5742,0.5011,0.6597
+MIC-01,gut_crc,MIC,Colorectal cancer (gut microbiome),auroc,0.500,0.733,GMHI (38 species),0.532,0.6615,0.6746,0.6634,0.6795
+MIC-03,body_site,MIC,Microbiome body-site classification,macro_f1,0.192,0.899,Indicator species,0.624,0.8628,0.8875,0.8257,0.8764
+ECG-01,mitbih_beat_type,ECG,Heartbeat type (MIT-BIH),macro_f1,0.239,0.541,Prematurity and QRS shape,0.484,0.5042,0.4976,0.5307,0.4143
+ECG-02,afdb_af_rhythm,ECG,Atrial fibrillation (MIT-BIH AFDB),auprc,0.348,0.838,RR irregularity (RMSSD),0.758,0.9271,0.9391,0.9136,0.9229
+ECG-03,ptbxl_mi,ECG,MI-related ECG label (PTB-XL),auroc,0.500,0.877,Q-wave depth,0.366,0.7308,0.7944,0.8116,0.8352
+EEG-01,sleepedf_stage,EEG,Sleep staging (Sleep-EDF),macro_f1,0.163,0.719,Slow-wave share,0.177,0.5491,0.6067,0.4750,0.5921
+EEG-02,chbmit_ictal,EEG,Ictal EEG detection (CHB-MIT),auprc,0.002,0.221,Line length,0.011,0.0401,0.0154,0.0191,0.0200
+EEG-03,eegmmi_left_right,EEG,Left/right motor imagery (EEG),balanced_accuracy,0.500,0.545,Mu-rhythm asymmetry,0.530,0.5542,0.5605,0.5482,0.5724
+PCG-01,heart_murmur_presence,PCG,Heart murmur (CirCor DigiScope),unit_weighted_auprc,0.141,0.439,,,0.1940,0.2719,0.1771,0.3128
+GAI-01,parkinsonian_gait,GAI,Parkinson disease from gait,auroc,0.500,0.742,,,0.7734,0.7552,0.7669,0.7357
+EX-04,early_exercise_vo2peak,EX,Peak oxygen uptake (treadmill),unit_weighted_mae,7.013,5.061,,,5.5720,5.5559,6.8878,5.5684
+CLN-01,diabetes,CLN,Diabetes status (BRFSS 2015),auroc,0.500,0.822,ADA risk test,0.759,0.8250,0.8253,0.8253,0.8251
+CLN-02,sepsis,CLN,Sepsis (PhysioNet 2019),auroc,0.500,0.751,NEWS2 (partial),0.652,0.7084,0.7234,0.7132,0.7336
+CLN-03,physionet2012,CLN,In-hospital mortality (PhysioNet),auroc,0.500,0.854,SAPS-I,0.638,0.8293,0.8344,0.8315,0.8431
+CLN-04,nhanes_fib4,CLN,Elevated liver stiffness (NHANES),auroc,0.500,0.794,FIB-4,0.603,0.7828,0.7833,0.7803,0.7806
+CLN-05,brfss25,CLN,Coronary heart disease or MI (BRFSS 2025),auroc,0.500,0.838,,,0.8354,0.8376,0.8363,0.8369
+CLN-06,neonatal_mortality,CLN,Neonatal mortality (0-27 days),auroc,0.500,0.923,Birth weight and gestation,0.919,0.9354,0.9362,0.9383,0.9387
+CLN-07,hepatic_steatosis,CLN,Hepatic steatosis (NHANES),auroc,0.500,0.844,Fatty liver index,0.843,0.8443,0.8449,0.8487,0.8454
+CLN-08,shared_antiviral_signature,CLN,Viral vs bacterial respiratory illness,auprc,0.692,0.925,Interferon score (6 genes),0.920,0.9155,0.9236,0.9037,0.9230
+CLN-09,breast_cancer_treatment_response,CLN,Pathological complete response (I-SPY2),auroc,0.500,0.714,Receptor subtype,0.642,0.7132,0.7225,0.7102,0.7114
+CLN-10,breast_cancer_5yr_mortality,CLN,Five-year all-cause mortality (METABRIC),auroc,0.500,0.732,,,0.7559,0.7640,0.7716,0.7625
+CLN-11,nicu_admission,CLN,Neonatal intensive care admission,auroc,0.500,0.586,,,0.5850,0.5872,0.5862,0.5863
+CLN-12,neonatal_respiratory_support,CLN,Neonatal assisted ventilation (>6 h),auroc,0.500,0.588,,,0.5919,0.5940,0.5887,0.5911
+CLN-13,bronchodilator_fev1_response,CLN,Bronchodilator FEV1 response,mae,133.96,120.56,,,129.6011,129.1147,126.4667,124.4461

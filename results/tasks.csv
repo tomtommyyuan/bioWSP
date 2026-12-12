@@ -25,7 +25,7 @@ PRO-02,disorder_experimental,PRO,Intrinsic disorder (CAID2),auprc,0.301,0.859,,,
 PRO-05,human_compartment,PRO,Protein subcellular localization,macro_auprc,0.204,0.278,,,0.3233,0.3348,0.3168,0.3307
 PRO-06,secondary_structure_q3,PRO,Three-state secondary structure (CB513),accuracy,0.456,0.644,,,0.6077,0.6224,0.5982,0.6119
 PPI-02,ppi_mutation_ddg,PPI,Protein binding ΔΔG (SKEMPI 2.0),mae,0.742,0.646,,,0.6702,0.6929,0.7649,0.7310
-PRT-01,peptide_rt,PRT,Calibrated peptide retention time,mae,9.761,2.114,Kyte-Doolittle hydropathy,9.848,4.3194,2.8668,3.7624,2.9033
+PRT-01,peptide_rt,PRT,Calibrated peptide retention time,mae,9.761,2.114,Scaled Dwivedi index,3.686,4.3194,2.8668,3.7624,2.9033
 PRT-02,peptide_ccs,PRT,Peptide collision cross section,mae,86.64,11.12,,,26.4574,17.3912,18.3303,14.8812
 PRT-03,peptide_fragment_intensity,PRT,Peptide fragment-ion intensity,mean_spectrum_cosine,0.390,0.878,,,0.6425,0.6308,0.6494,0.6660
 MOL-04,aqsoldb_logs,MOL,Aqueous solubility (AqSolDB),rmse,2.175,0.933,ESOL equation,1.214,1.2677,1.1627,1.4678,1.1163
@@ -53,7 +53,7 @@ MIC-01,gut_crc,MIC,Colorectal cancer (gut microbiome),auroc,0.500,0.733,GMHI (38
 MIC-03,body_site,MIC,Microbiome body-site classification,macro_f1,0.192,0.899,Indicator species,0.624,0.8628,0.8875,0.8257,0.8764
 ECG-01,mitbih_beat_type,ECG,Heartbeat type (MIT-BIH),macro_f1,0.239,0.541,Prematurity and QRS shape,0.484,0.5042,0.4976,0.5307,0.4143
 ECG-02,afdb_af_rhythm,ECG,Atrial fibrillation (MIT-BIH AFDB),auprc,0.348,0.838,RR irregularity (RMSSD),0.758,0.9271,0.9391,0.9136,0.9229
-ECG-03,ptbxl_mi,ECG,MI-related ECG label (PTB-XL),auroc,0.500,0.877,Q-wave depth,0.366,0.7308,0.7944,0.8116,0.8352
+ECG-03,ptbxl_mi,ECG,MI-related ECG label (PTB-XL),auroc,0.500,0.877,QS-type-complex count,0.672,0.7308,0.7944,0.8116,0.8352
 EEG-01,sleepedf_stage,EEG,Sleep staging (Sleep-EDF),macro_f1,0.163,0.719,Slow-wave share,0.177,0.5491,0.6067,0.4750,0.5921
 EEG-02,chbmit_ictal,EEG,Ictal EEG detection (CHB-MIT),auprc,0.002,0.221,Line length,0.011,0.0401,0.0154,0.0191,0.0200
 EEG-03,eegmmi_left_right,EEG,Left/right motor imagery (EEG),balanced_accuracy,0.500,0.545,Mu-rhythm asymmetry,0.530,0.5542,0.5605,0.5482,0.5724
@@ -62,7 +62,7 @@ GAI-01,parkinsonian_gait,GAI,Parkinson disease from gait,auroc,0.500,0.742,,,0.7
 EX-04,early_exercise_vo2peak,EX,Peak oxygen uptake (treadmill),unit_weighted_mae,7.013,5.061,,,5.5720,5.5559,6.8878,5.5684
 CLN-01,diabetes,CLN,Diabetes status (BRFSS 2015),auroc,0.500,0.822,ADA risk test,0.759,0.8250,0.8253,0.8253,0.8251
 CLN-02,sepsis,CLN,Sepsis (PhysioNet 2019),auroc,0.500,0.751,NEWS2 (partial),0.652,0.7084,0.7234,0.7132,0.7336
-CLN-03,physionet2012,CLN,In-hospital mortality (PhysioNet),auroc,0.500,0.854,SAPS-I,0.638,0.8293,0.8344,0.8315,0.8431
+CLN-03,physionet2012,CLN,In-hospital mortality (PhysioNet),auroc,0.500,0.854,Partial SAPS-I (0–48 h),0.673,0.8293,0.8344,0.8315,0.8431
 CLN-04,nhanes_fib4,CLN,Elevated liver stiffness (NHANES),auroc,0.500,0.794,FIB-4,0.603,0.7828,0.7833,0.7803,0.7806
 CLN-05,brfss25,CLN,Coronary heart disease or MI (BRFSS 2025),auroc,0.500,0.838,,,0.8354,0.8376,0.8363,0.8369
 CLN-06,neonatal_mortality,CLN,Neonatal mortality (0-27 days),auroc,0.500,0.923,Birth weight and gestation,0.919,0.9354,0.9362,0.9383,0.9387

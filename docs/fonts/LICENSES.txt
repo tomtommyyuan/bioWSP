@@ -1,0 +1,10 @@
+Fonts bundled with this page
+
+Montserrat (800), Hanken Grotesk (400, 400 italic, 500, 600, 700), IBM Plex Mono (400)
+  Latin subsets from the Fontsource packages. SIL Open Font License 1.1; see the OFL-*.txt files in this folder.
+
+fa-brands-400.woff2
+  Font Awesome Free 6.5.1, brands. Icons CC BY 4.0, fonts SIL OFL 1.1; see Font-Awesome-Free-LICENSE.txt.
+
+academicons.woff
+  Academicons 1.9.5 (https://jpswalsh.github.io/academicons/). Font licensed under the SIL Open Font License 1.1.
